@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PingPop helps students, professionals, and teams draft polished emails, replies, follow-ups, and requests in seconds."
+    />
+    <title>PingPop | AI Email Drafts</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand-link" href="#app" aria-label="PingPop home">
+        <img class="brand-mark" src="./assets/pingpop-mark.png" alt="" />
+        <span>PingPop</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#app">Write</a>
+        <a href="#templates">Templates</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#pro">Pro</a>
+      </nav>
+      <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <span aria-hidden="true">O</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-band" id="app">
+        <div class="hero-copy">
+          <p class="eyebrow">PingPop</p>
+          <h1>Say it right, fast.</h1>
+          <p class="hero-subtitle">
+            Turn rough thoughts into polished emails for work, school, internships, clients, and everyday requests.
+          </p>
+          <div class="trust-row" aria-label="Product highlights">
+            <span>Free to start</span>
+            <span>No account needed</span>
+            <span>Feedback-ready</span>
+          </div>
+        </div>
+
+        <section class="tool-grid" aria-label="PingPop email drafting app">
+          <section class="composer" aria-label="Email details">
+            <div class="mode-tabs" role="tablist" aria-label="Writing mode">
+              <button class="active" type="button" data-mode="new">New email</button>
+              <button type="button" data-mode="reply">Reply</button>
+              <button type="button" data-mode="rewrite">Rewrite</button>
+            </div>
+
+            <div class="field-group">
+              <label for="intent">What do you need to say?</label>
+              <textarea
+                id="intent"
+                rows="6"
+                placeholder="Example: Follow up on an internship application I sent last week. Keep it polite and confident."
+              ></textarea>
+            </div>
+
+            <div class="field-group hidden" id="receivedGroup">
+              <label for="receivedMessage">Message you are replying to</label>
+              <textarea id="receivedMessage" rows="4" placeholder="Paste the email or message here."></textarea>
+            </div>
+
+            <div class="control-grid" aria-label="Email options">
+              <div class="field-group">
+                <label for="emailType">Email type</label>
+                <select id="emailType">
+                  <option>Follow up</option>
+                  <option>Apply</option>
+                  <option>Reply</option>
+                  <option>Request</option>
+                  <option>Thank you</option>
+                  <option>Apologize</option>
+                  <option>Network</option>
+                  <option>Sales outreach</option>
+                  <option>Customer support</option>
+                  <option>Professor note</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="recipient">Recipient</label>
+                <input id="recipient" type="text" placeholder="Hiring manager, professor, client..." />
+              </div>
+            </div>
+
+            <div class="control-grid" aria-label="Advanced options">
+              <div class="field-group">
+                <label for="length">Length</label>
+                <select id="length">
+                  <option>Medium</option>
+                  <option>Short</option>
+                  <option>Detailed</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="language">Language</label>
+                <select id="language">
+                  <option>English</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                  <option>German</option>
+                  <option>Portuguese</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="tone-picker">
+              <legend>Tone</legend>
+              <label><input type="radio" name="tone" value="Professional" checked /> Professional</label>
+              <label><input type="radio" name="tone" value="Friendly" /> Friendly</label>
+              <label><input type="radio" name="tone" value="Confident" /> Confident</label>
+              <label><input type="radio" name="tone" value="Short" /> Short</label>
+              <label><input type="radio" name="tone" value="Warm" /> Warm</label>
+              <label><input type="radio" name="tone" value="Persuasive" /> Persuasive</label>
+            </fieldset>
+
+            <button class="primary-action" id="generateButton" type="button">Generate email</button>
+          </section>
+
+          <section class="result-panel" aria-live="polite" aria-label="Generated email">
+            <div class="result-header">
+              <div>
+                <p class="eyebrow">Draft</p>
+                <h2 id="subjectLine">Your polished email appears here</h2>
+              </div>
+              <button class="copy-button" id="copyButton" type="button">Copy</button>
+            </div>
+            <pre id="emailBody">Tell PingPop what you need to say, choose the tone, and generate a polished draft.</pre>
+            <div class="quick-actions" aria-label="Revise draft">
+              <button type="button" data-revise="shorter">Shorter</button>
+              <button type="button" data-revise="formal">More formal</button>
+              <button type="button" data-revise="warmer">Warmer</button>
+              <button type="button" data-revise="stronger">More confident</button>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="section-band" id="templates">
+        <div class="section-heading">
+          <p class="eyebrow">Templates</p>
+          <h2>Launch with everyday email moments.</h2>
+        </div>
+        <div class="template-grid">
+          <button type="button" data-template="internship">Internship follow-up</button>
+          <button type="button" data-template="professor">Professor request</button>
+          <button type="button" data-template="refund">Refund request</button>
+          <button type="button" data-template="networking">Networking intro</button>
+          <button type="button" data-template="interview">Interview thank-you</button>
+          <button type="button" data-template="client">Client update</button>
+        </div>
+      </section>
+
+      <section class="section-band split-band" id="pro">
+        <div class="section-heading">
+          <p class="eyebrow">Pro Plan</p>
+          <h2>Free to start. Pro when users are ready.</h2>
+          <p>
+            Keep the core tool free while the audience grows. PingPop Pro can unlock higher limits,
+            saved writing profiles, premium tones, and priority AI responses.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <ul>
+              <li>Daily drafts</li>
+              <li>Basic tones</li>
+              <li>Copy and rewrite</li>
+            </ul>
+            <a class="secondary-action" href="#app">Start writing</a>
+          </article>
+          <article class="price-card featured">
+            <h3>Pro</h3>
+            <p class="price">$1.99<span>/mo</span></p>
+            <ul>
+              <li>Unlimited drafts</li>
+              <li>Premium tones</li>
+              <li>Saved email profiles</li>
+              <li>Priority AI responses</li>
+            </ul>
+            <a class="primary-link" href="#checkout">Upgrade to Pro</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-band feedback-band" id="feedback">
+        <div class="section-heading">
+          <p class="eyebrow">Free Test</p>
+          <h2>Collect interest before spending money.</h2>
+          <p>
+            Use this section while testing with classmates, friends, and early users. It stores responses in this
+            browser so you can export them during demos.
+          </p>
+        </div>
+        <div class="testing-grid">
+          <form class="checkout-form" id="waitlistForm">
+            <h3>Join the waitlist</h3>
+            <div class="field-group">
+              <label for="waitlistEmail">Email</label>
+              <input id="waitlistEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field-group">
+              <label for="userType">I would use this for</label>
+              <select id="userType">
+                <option>School or professors</option>
+                <option>Internships or jobs</option>
+                <option>Work or clients</option>
+                <option>Customer support</option>
+                <option>Everyday emails</option>
+              </select>
+            </div>
+            <button class="primary-action" type="submit">Save interest</button>
+            <p class="form-note" id="waitlistNote">No paid tools needed for local testing.</p>
+          </form>
+
+          <form class="checkout-form" id="feedbackForm">
+            <h3>Quick feedback</h3>
+            <div class="field-group">
+              <label for="rating">How useful is PingPop?</label>
+              <select id="rating">
+                <option>Very useful</option>
+                <option>Somewhat useful</option>
+                <option>Not useful yet</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="feedbackText">What should be better?</label>
+              <textarea id="feedbackText" rows="4" placeholder="Example: make the emails less formal, add text messages, add Gmail..."></textarea>
+            </div>
+            <button class="secondary-action" type="submit">Save feedback</button>
+            <button class="secondary-action" id="exportButton" type="button">Export test data</button>
+            <p class="form-note" id="feedbackNote">Responses saved: <span id="responseCount">0</span></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section-band checkout-band" id="checkout">
+        <div class="section-heading">
+          <p class="eyebrow">Upgrade Flow</p>
+          <h2>Ready for secure checkout.</h2>
+          <p>
+            The front-end upgrade flow is in place. In production, this button should open a Stripe Checkout session.
+          </p>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+          <div class="field-group">
+            <label for="checkoutEmail">Email</label>
+            <input id="checkoutEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label for="plan">Plan</label>
+            <select id="plan">
+              <option>PingPop Pro - $1.99/month</option>
+              <option>PingPop Pro Annual - $19/year</option>
+            </select>
+          </div>
+          <button class="primary-action" type="submit">Continue to secure checkout</button>
+          <p class="form-note" id="checkoutNote">In the live app, this continues to Stripe Checkout.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>PingPop</span>
+      <span>Free test build for students, professionals, and tiny teams.</span>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
